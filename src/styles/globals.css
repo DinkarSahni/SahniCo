@@ -1,0 +1,623 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --popover: #000000;
+  --popover-foreground: #ffffff;
+  --primary: #628ca2;
+  --primary-foreground: #ffffff;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --muted: #000000;
+  --muted-foreground: #ffffff;
+  --accent: #628ca2;
+  --accent-foreground: #ffffff;
+  --destructive: #628ca2;
+  --destructive-foreground: #ffffff;
+  --border: #628ca2;
+  --input: #000000;
+  --input-background: #000000;
+  --switch-background: #628ca2;
+  --font-weight-medium: 500;
+  --font-weight-normal: 300;
+  --ring: #628ca2;
+  --chart-1: #628ca2;
+  --chart-2: #628ca2;
+  --chart-3: #628ca2;
+  --chart-4: #628ca2;
+  --chart-5: #628ca2;
+  --radius: 0rem;
+  --sidebar: #000000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #628ca2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #000000;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #628ca2;
+  --sidebar-ring: #628ca2;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Security: Disable text selection on sensitive areas */
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
+  }
+
+  /* Disable text selection on code elements for security */
+  code, pre {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Disable drag for images */
+  img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    pointer-events: auto;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(98, 140, 162, 0.1);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(98, 140, 162, 0.4);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(98, 140, 162, 0.6);
+}
+
+/* Mobile Scrollbar - Thinner on mobile */
+@media (max-width: 768px) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* ===================================
+   MOBILE RESPONSIVE ENHANCEMENTS
+   =================================== */
+
+/* Touch-friendly tap targets on mobile */
+@media (max-width: 1024px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Prevent horizontal scroll on mobile */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Mobile-optimized typography */
+@media (max-width: 640px) {
+  :root {
+    --font-size: 14px;
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports(padding: max(0px)) {
+  body {
+    padding-left: min(0px, env(safe-area-inset-left));
+    padding-right: min(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Improved touch scrolling */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Better mobile form inputs */
+@media (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Mobile viewport fix */
+@supports (-webkit-touch-callout: none) {
+  body {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* ===================================
+   PORTAL LAYOUT FIXES
+   =================================== */
+
+/* Ensure portals don't hide under navbar */
+.portal-content {
+  padding-top: 80px;
+}
+
+/* Desktop sidebar positioning */
+@media (min-width: 1024px) {
+  .portal-sidebar {
+    top: 80px;
+    height: calc(100vh - 80px);
+  }
+}
+
+/* Mobile sidebar positioning */
+@media (max-width: 1023px) {
+  .portal-sidebar {
+    top: 64px;
+    height: calc(100vh - 64px);
+  }
+}
+
+/* ===================================
+   PRINT STYLES FOR PROFESSIONAL OUTPUT
+   =================================== */
+@media print {
+  /* Page Setup */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+
+  /* Reset for Print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Hide Non-Essential Elements */
+  header,
+  footer,
+  nav,
+  .no-print,
+  button:not(.print-include),
+  [role="banner"],
+  [role="navigation"],
+  [role="complementary"] {
+    display: none !important;
+  }
+
+  /* Body */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Page Breaks */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    color: #628ca2 !important;
+  }
+
+  table, figure, img {
+    page-break-inside: avoid;
+  }
+
+  ul, ol {
+    page-break-before: avoid;
+  }
+
+  /* Links */
+  a {
+    text-decoration: underline;
+    color: #628ca2 !important;
+  }
+
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #666;
+  }
+
+  /* Remove link URLs for internal navigation */
+  a[href^="#"]:after,
+  a[href^="/"]:after {
+    content: "";
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+  }
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f5f5f5 !important;
+    font-weight: bold;
+  }
+
+  /* Calculator Results */
+  .calculator-result,
+  .print-section {
+    border: 2px solid #628ca2;
+    padding: 15px;
+    margin: 15px 0;
+    page-break-inside: avoid;
+  }
+
+  /* Headers for Print */
+  .print-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #628ca2;
+    padding-bottom: 15px;
+  }
+
+  .print-header h1 {
+    font-size: 24pt;
+    margin: 0;
+  }
+
+  .print-header .company-name {
+    font-size: 18pt;
+    color: #628ca2 !important;
+    margin-bottom: 5px;
+  }
+
+  /* Print Footer */
+  .print-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 9pt;
+    color: #666;
+    border-top: 1px solid #ddd;
+    padding: 10px 0;
+  }
+
+  /* Charts - Show Alternative */
+  canvas {
+    max-height: 300px;
+  }
+
+  /* Hide Interactive Elements */
+  input[type="range"],
+  input[type="checkbox"]:not(:checked),
+  input[type="radio"]:not(:checked) {
+    display: none !important;
+  }
+
+  /* Show Values for Form Inputs */
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    border: 1px solid #ddd !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Preserve Important Colors */
+  .text-\[#628ca2\],
+  .bg-\[#628ca2\] {
+    color: #628ca2 !important;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Remove Backgrounds */
+  .bg-black,
+  .bg-white\/5,
+  .bg-white\/10 {
+    background: white !important;
+  }
+
+  /* Borders */
+  .border-\[#628ca2\]\/20,
+  .border-\[#628ca2\]\/10 {
+    border-color: #ddd !important;
+  }
+
+  /* Spacing Adjustments */
+  .pt-32, .pt-20 {
+    padding-top: 20px !important;
+  }
+
+  .pb-20 {
+    padding-bottom: 20px !important;
+  }
+
+  /* Grid Layouts */
+  .grid {
+    display: block !important;
+  }
+
+  .grid > * {
+    margin-bottom: 15px;
+  }
+
+  /* Flex Layouts */
+  .flex {
+    display: block !important;
+  }
+
+  /* Hidden on Print */
+  .hidden-print {
+    display: none !important;
+  }
+
+  /* Visible only on Print */
+  .visible-print {
+    display: block !important;
+  }
+
+  /* Professional Table Style */
+  .print-table {
+    width: 100%;
+    margin: 20px 0;
+    font-size: 10pt;
+  }
+
+  .print-table th {
+    background: #628ca2 !important;
+    color: white !important;
+  }
+
+  .print-table tr:nth-child(even) {
+    background: #f9f9f9 !important;
+  }
+
+  /* Disclaimer Box */
+  .print-disclaimer {
+    margin-top: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #f5f5f5 !important;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+
+  /* Logo/Branding */
+  .print-logo {
+    max-width: 150px;
+    height: auto;
+  }
+
+  /* Signature Section */
+  .print-signature {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+  }
+
+  .print-signature-line {
+    width: 200px;
+    border-top: 1px solid #000;
+    margin-top: 40px;
+  }
+
+  /* QR Code / Barcodes */
+  .print-qr {
+    max-width: 100px;
+    height: auto;
+  }
+
+  /* Two Column Layout for Print */
+  .print-two-column {
+    column-count: 2;
+    column-gap: 30px;
+  }
+
+  /* Avoid Column Break */
+  .print-keep-together {
+    page-break-inside: avoid;
+    column-break-inside: avoid;
+  }
+
+  /* Date/Time Stamps */
+  .print-timestamp {
+    font-size: 9pt;
+    color: #666;
+    text-align: right;
+  }
+
+  /* Professional Numbers */
+  .print-amount {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-align: right;
+  }
+
+  /* Total/Summary Rows */
+  .print-total {
+    border-top: 2px solid #628ca2 !important;
+    border-bottom: 3px double #628ca2 !important;
+    font-weight: bold;
+    background: #f0f0f0 !important;
+  }
+
+  /* Page Numbers */
+  .print-page-number:after {
+    content: counter(page);
+  }
+
+  /* Watermark */
+  .print-watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 72pt;
+    color: rgba(98, 140, 162, 0.05) !important;
+    z-index: -1;
+  }
+}
