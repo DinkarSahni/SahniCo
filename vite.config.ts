@@ -50,11 +50,10 @@
       },
     },
     build: {
-      target: 'esnext',
-      outDir: 'build',
-    },
-    server: {
-      port: 3000,
-      open: true,
-    },
+  target: 'esnext',
+  outDir: 'dist',
+  emptyOutDir: true,
+  chunkSizeWarningLimit: 1500,
+},
+
   });
